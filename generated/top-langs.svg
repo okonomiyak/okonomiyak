@@ -9,19 +9,19 @@
   <text x="25" y="35" class="title">Most Used Languages</text>
   <mask id="bar-mask"><rect x="25" y="50" width="350" height="8" rx="5" fill="#fff"/></mask>
   <g mask="url(#bar-mask)">
-    <rect x="25.00" y="50" width="219.59" height="8" fill="#b07219"/>
-    <rect x="244.59" y="50" width="47.63" height="8" fill="#dea584"/>
-    <rect x="292.22" y="50" width="44.83" height="8" fill="#f1e05a"/>
-    <rect x="337.04" y="50" width="20.59" height="8" fill="#7355dd"/>
-    <rect x="357.64" y="50" width="8.63" height="8" fill="#222c37"/>
-    <rect x="366.27" y="50" width="3.32" height="8" fill="#4298b8"/>
-    <rect x="369.59" y="50" width="2.77" height="8" fill="#555555"/>
-    <rect x="372.36" y="50" width="2.64" height="8" fill="#c6538c"/>
+    <rect x="25.00" y="50" width="219.07" height="8" fill="#b07219"/>
+    <rect x="244.07" y="50" width="48.06" height="8" fill="#dea584"/>
+    <rect x="292.13" y="50" width="44.72" height="8" fill="#f1e05a"/>
+    <rect x="336.85" y="50" width="20.54" height="8" fill="#7355dd"/>
+    <rect x="357.39" y="50" width="8.61" height="8" fill="#222c37"/>
+    <rect x="366.00" y="50" width="3.31" height="8" fill="#4298b8"/>
+    <rect x="369.31" y="50" width="2.92" height="8" fill="#c6538c"/>
+    <rect x="372.23" y="50" width="2.77" height="8" fill="#555555"/>
   </g>
   <circle cx="30" cy="84" r="5" fill="#b07219"/>
-  <text x="40" y="88" class="lang">Java 62.7%</text>
+  <text x="40" y="88" class="lang">Java 62.6%</text>
   <circle cx="205" cy="84" r="5" fill="#dea584"/>
-  <text x="215" y="88" class="lang">Rust 13.6%</text>
+  <text x="215" y="88" class="lang">Rust 13.7%</text>
   <circle cx="30" cy="110" r="5" fill="#f1e05a"/>
   <text x="40" y="114" class="lang">JavaScript 12.8%</text>
   <circle cx="205" cy="110" r="5" fill="#7355dd"/>
@@ -30,8 +30,8 @@
   <text x="40" y="140" class="lang">ShaderLab 2.5%</text>
   <circle cx="205" cy="136" r="5" fill="#4298b8"/>
   <text x="215" y="140" class="lang">Groovy 0.9%</text>
-  <circle cx="30" cy="162" r="5" fill="#555555"/>
-  <text x="40" y="166" class="lang">C 0.8%</text>
-  <circle cx="205" cy="162" r="5" fill="#c6538c"/>
-  <text x="215" y="166" class="lang">SCSS 0.8%</text>
+  <circle cx="30" cy="162" r="5" fill="#c6538c"/>
+  <text x="40" y="166" class="lang">SCSS 0.8%</text>
+  <circle cx="205" cy="162" r="5" fill="#555555"/>
+  <text x="215" y="166" class="lang">C 0.8%</text>
 </svg>
