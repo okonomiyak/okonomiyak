@@ -9,21 +9,21 @@
   <text x="25" y="35" class="title">Most Used Languages</text>
   <mask id="bar-mask"><rect x="25" y="50" width="350" height="8" rx="5" fill="#fff"/></mask>
   <g mask="url(#bar-mask)">
-    <rect x="25.00" y="50" width="219.24" height="8" fill="#b07219"/>
-    <rect x="244.24" y="50" width="48.27" height="8" fill="#dea584"/>
-    <rect x="292.51" y="50" width="44.37" height="8" fill="#f1e05a"/>
-    <rect x="336.88" y="50" width="20.38" height="8" fill="#7355dd"/>
-    <rect x="357.27" y="50" width="8.54" height="8" fill="#222c37"/>
-    <rect x="365.81" y="50" width="3.28" height="8" fill="#4298b8"/>
-    <rect x="369.10" y="50" width="3.03" height="8" fill="#c6538c"/>
-    <rect x="372.12" y="50" width="2.88" height="8" fill="#3D6117"/>
+    <rect x="25.00" y="50" width="219.96" height="8" fill="#b07219"/>
+    <rect x="244.96" y="50" width="48.01" height="8" fill="#dea584"/>
+    <rect x="292.97" y="50" width="44.13" height="8" fill="#f1e05a"/>
+    <rect x="337.09" y="50" width="20.27" height="8" fill="#7355dd"/>
+    <rect x="357.37" y="50" width="8.50" height="8" fill="#222c37"/>
+    <rect x="365.86" y="50" width="3.27" height="8" fill="#4298b8"/>
+    <rect x="369.13" y="50" width="3.01" height="8" fill="#c6538c"/>
+    <rect x="372.14" y="50" width="2.86" height="8" fill="#3D6117"/>
   </g>
   <circle cx="30" cy="84" r="5" fill="#b07219"/>
-  <text x="40" y="88" class="lang">Java 62.6%</text>
+  <text x="40" y="88" class="lang">Java 62.8%</text>
   <circle cx="205" cy="84" r="5" fill="#dea584"/>
-  <text x="215" y="88" class="lang">Rust 13.8%</text>
+  <text x="215" y="88" class="lang">Rust 13.7%</text>
   <circle cx="30" cy="110" r="5" fill="#f1e05a"/>
-  <text x="40" y="114" class="lang">JavaScript 12.7%</text>
+  <text x="40" y="114" class="lang">JavaScript 12.6%</text>
   <circle cx="205" cy="110" r="5" fill="#7355dd"/>
   <text x="215" y="114" class="lang">C# 5.8%</text>
   <circle cx="30" cy="136" r="5" fill="#222c37"/>
