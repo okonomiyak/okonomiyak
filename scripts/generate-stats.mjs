@@ -13,13 +13,15 @@ const OUT_DIR = process.argv[2] ?? "generated";
 const USER = process.env.GITHUB_USER;
 const TOKEN = process.env.GITHUB_TOKEN;
 
-// tokyonight palette
+// tokyonight palette on a transparent background, so the cards blend into
+// the profile page; the faint border keeps their outline in light and dark mode.
 const THEME = {
-  bg: "#1a1b27",
+  bg: "none",
   title: "#70a5fd",
   text: "#38bdae",
   icon: "#bf91f3",
-  border: "#1a1b27",
+  border: "#8b949e",
+  borderOpacity: 0.4,
 };
 
 const QUERY = `
@@ -113,7 +115,7 @@ function card(title, body) {
     .value { font: 700 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${THEME.text}; }
     .lang  { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${THEME.text}; }
   </style>
-  <rect x="0.5" y="0.5" rx="4.5" width="${width - 1}" height="${height - 1}" fill="${THEME.bg}" stroke="${THEME.border}"/>
+  <rect x="0.5" y="0.5" rx="4.5" width="${width - 1}" height="${height - 1}" fill="${THEME.bg}" stroke="${THEME.border}" stroke-opacity="${THEME.borderOpacity}"/>
   <text x="25" y="35" class="title">${esc(title)}</text>
 ${body}
 </svg>
