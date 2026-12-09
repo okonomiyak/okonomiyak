@@ -9,9 +9,9 @@
   <text x="25" y="35" class="title">Most Used Languages</text>
   <mask id="bar-mask"><rect x="25" y="50" width="350" height="8" rx="5" fill="#fff"/></mask>
   <g mask="url(#bar-mask)">
-    <rect x="25.00" y="50" width="163.65" height="8" fill="#b07219"/>
-    <rect x="188.65" y="50" width="80.25" height="8" fill="#dea584"/>
-    <rect x="268.90" y="50" width="46.36" height="8" fill="#f1e05a"/>
+    <rect x="25.00" y="50" width="163.63" height="8" fill="#b07219"/>
+    <rect x="188.63" y="50" width="80.25" height="8" fill="#dea584"/>
+    <rect x="268.88" y="50" width="46.39" height="8" fill="#f1e05a"/>
     <rect x="315.26" y="50" width="15.71" height="8" fill="#7355dd"/>
     <rect x="330.97" y="50" width="12.83" height="8" fill="#f34b7d"/>
     <rect x="343.80" y="50" width="11.63" height="8" fill="#89e051"/>
@@ -23,7 +23,7 @@
   <circle cx="205" cy="84" r="5" fill="#dea584"/>
   <text x="215" y="88" class="lang">Rust 22.9%</text>
   <circle cx="30" cy="110" r="5" fill="#f1e05a"/>
-  <text x="40" y="114" class="lang">JavaScript 13.2%</text>
+  <text x="40" y="114" class="lang">JavaScript 13.3%</text>
   <circle cx="205" cy="110" r="5" fill="#7355dd"/>
   <text x="215" y="114" class="lang">C# 4.5%</text>
   <circle cx="30" cy="136" r="5" fill="#f34b7d"/>
