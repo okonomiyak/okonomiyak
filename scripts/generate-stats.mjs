@@ -92,7 +92,7 @@ async function fetchData() {
     prs: first.pullRequests.totalCount,
     issues: first.issues.totalCount,
     contributedTo: first.repositoriesContributedTo.totalCount,
-    languages: [...langs.values()].sort((a, b) => b.size - a.size),
+    languages: [...langs.values()],
   };
 }
 
@@ -143,7 +143,7 @@ function statsCard(d) {
 
 function langsCard(d, limit = 8) {
   const top = d.languages.slice(0, limit);
-  const total = top.reduce((s, l) => s + l.size, 0);
+  const total = top.reduce((s, l) => s + l.score, 0);
   const barWidth = CARD_W - 50;
   if (total === 0) {
     return card("Most Used Languages", `  <text x="25" y="65" class="lang">No language data yet</text>`);
@@ -152,7 +152,7 @@ function langsCard(d, limit = 8) {
   let x = 25;
   const bar = top
     .map((l) => {
-      const w = (l.size / total) * barWidth;
+      const w = (l.score / total) * barWidth;
       const seg = `    <rect x="${x.toFixed(2)}" y="50" width="${w.toFixed(2)}" height="8" fill="${esc(l.color)}"/>`;
       x += w;
       return seg;
@@ -165,7 +165,7 @@ function langsCard(d, limit = 8) {
       const row = Math.floor(i / 2);
       const lx = 25 + col * 175;
       const ly = 88 + row * 26;
-      const pct = ((l.size / total) * 100).toFixed(1);
+      const pct = ((l.score / total) * 100).toFixed(1);
       return `  <circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${esc(l.color)}"/>
   <text x="${lx + 15}" y="${ly}" class="lang">${esc(l.name)} ${pct}%</text>`;
     })
@@ -191,11 +191,12 @@ const fmtBytes = (n) => {
 
 // Full list of every language, unlike the card which only shows the top few.
 function languagesMarkdown(d) {
-  const total = d.languages.reduce((s, l) => s + l.size, 0);
+  const total = d.languages.reduce((s, l) => s + l.score, 0);
   const lines = [
     `# ${d.name} が使っている言語`,
     "",
-    "自分が所有するリポジトリ（フォークを除く）のコード量から集計しています。",
+    "自分が所有するリポジトリ（フォークを除く）から集計しています。",
+    "割合は「コード量」と「その言語を使ったリポジトリ数」を半々に加味した値です（√コード量 × √リポジトリ数）。",
     "`.github/workflows/stats.yml` で自動更新されます。",
     "",
   ];
@@ -207,11 +208,19 @@ function languagesMarkdown(d) {
     "|--:|---|--:|--:|--:|",
     ...d.languages.map(
       (l, i) =>
-        `| ${i + 1} | ${l.name.replace(/\|/g, "\\|")} | ${((l.size / total) * 100).toFixed(2)}% | ${fmtBytes(l.size)} | ${l.repos ?? "-"} |`,
+        `| ${i + 1} | ${l.name.replace(/\|/g, "\\|")} | ${((l.score / total) * 100).toFixed(2)}% | ${fmtBytes(l.size)} | ${l.repos ?? "-"} |`,
     ),
     "",
   );
   return lines.join("\n");
+}
+
+// Rank languages by sqrt(bytes) * sqrt(repo count), as github-readme-stats does
+// with size_weight=0.5 & count_weight=0.5, so one huge repo can't dominate.
+function weighLanguages(langs) {
+  return langs
+    .map((l) => ({ ...l, score: Math.sqrt(l.size) * Math.sqrt(l.repos ?? 1) }))
+    .sort((a, b) => b.score - a.score);
 }
 
 async function main() {
@@ -222,6 +231,7 @@ async function main() {
     if (!USER || !TOKEN) throw new Error("GITHUB_USER and GITHUB_TOKEN must be set");
     data = await fetchData();
   }
+  data.languages = weighLanguages(data.languages);
   await mkdir(OUT_DIR, { recursive: true });
   await writeFile(join(OUT_DIR, "stats.svg"), statsCard(data));
   await writeFile(join(OUT_DIR, "top-langs.svg"), langsCard(data));
