@@ -10,7 +10,7 @@
   <mask id="bar-mask"><rect x="25" y="50" width="350" height="8" rx="5" fill="#fff"/></mask>
   <g mask="url(#bar-mask)">
     <rect x="25.00" y="50" width="136.72" height="8" fill="#dea584"/>
-    <rect x="161.72" y="50" width="126.02" height="8" fill="#b07219"/>
+    <rect x="161.72" y="50" width="126.03" height="8" fill="#b07219"/>
     <rect x="287.75" y="50" width="35.72" height="8" fill="#f1e05a"/>
     <rect x="323.47" y="50" width="12.10" height="8" fill="#7355dd"/>
     <rect x="335.57" y="50" width="10.99" height="8" fill="#89e051"/>
