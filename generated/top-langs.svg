@@ -9,29 +9,29 @@
   <text x="25" y="35" class="title">Most Used Languages</text>
   <mask id="bar-mask"><rect x="25" y="50" width="350" height="8" rx="5" fill="#fff"/></mask>
   <g mask="url(#bar-mask)">
-    <rect x="25.00" y="50" width="130.00" height="8" fill="#dea584"/>
-    <rect x="155.00" y="50" width="119.83" height="8" fill="#b07219"/>
-    <rect x="274.83" y="50" width="49.69" height="8" fill="#f1e05a"/>
-    <rect x="324.52" y="50" width="11.53" height="8" fill="#89e051"/>
-    <rect x="336.05" y="50" width="11.50" height="8" fill="#7355dd"/>
-    <rect x="347.55" y="50" width="10.61" height="8" fill="#3572A5"/>
-    <rect x="358.16" y="50" width="9.39" height="8" fill="#f34b7d"/>
-    <rect x="367.55" y="50" width="7.45" height="8" fill="#222c37"/>
+    <rect x="25.00" y="50" width="130.99" height="8" fill="#dea584"/>
+    <rect x="155.99" y="50" width="117.28" height="8" fill="#b07219"/>
+    <rect x="273.27" y="50" width="50.87" height="8" fill="#f1e05a"/>
+    <rect x="324.14" y="50" width="12.02" height="8" fill="#3572A5"/>
+    <rect x="336.16" y="50" width="11.57" height="8" fill="#89e051"/>
+    <rect x="347.72" y="50" width="11.07" height="8" fill="#7355dd"/>
+    <rect x="358.79" y="50" width="9.04" height="8" fill="#f34b7d"/>
+    <rect x="367.83" y="50" width="7.17" height="8" fill="#222c37"/>
   </g>
   <circle cx="30" cy="84" r="5" fill="#dea584"/>
-  <text x="40" y="88" class="lang">Rust 37.1%</text>
+  <text x="40" y="88" class="lang">Rust 37.4%</text>
   <circle cx="205" cy="84" r="5" fill="#b07219"/>
-  <text x="215" y="88" class="lang">Java 34.2%</text>
+  <text x="215" y="88" class="lang">Java 33.5%</text>
   <circle cx="30" cy="110" r="5" fill="#f1e05a"/>
-  <text x="40" y="114" class="lang">JavaScript 14.2%</text>
-  <circle cx="205" cy="110" r="5" fill="#89e051"/>
-  <text x="215" y="114" class="lang">Shell 3.3%</text>
-  <circle cx="30" cy="136" r="5" fill="#7355dd"/>
-  <text x="40" y="140" class="lang">C# 3.3%</text>
-  <circle cx="205" cy="136" r="5" fill="#3572A5"/>
-  <text x="215" y="140" class="lang">Python 3.0%</text>
+  <text x="40" y="114" class="lang">JavaScript 14.5%</text>
+  <circle cx="205" cy="110" r="5" fill="#3572A5"/>
+  <text x="215" y="114" class="lang">Python 3.4%</text>
+  <circle cx="30" cy="136" r="5" fill="#89e051"/>
+  <text x="40" y="140" class="lang">Shell 3.3%</text>
+  <circle cx="205" cy="136" r="5" fill="#7355dd"/>
+  <text x="215" y="140" class="lang">C# 3.2%</text>
   <circle cx="30" cy="162" r="5" fill="#f34b7d"/>
-  <text x="40" y="166" class="lang">C++ 2.7%</text>
+  <text x="40" y="166" class="lang">C++ 2.6%</text>
   <circle cx="205" cy="162" r="5" fill="#222c37"/>
-  <text x="215" y="166" class="lang">ShaderLab 2.1%</text>
+  <text x="215" y="166" class="lang">ShaderLab 2.0%</text>
 </svg>
