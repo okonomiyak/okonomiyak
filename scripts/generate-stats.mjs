@@ -13,15 +13,11 @@ const OUT_DIR = process.argv[2] ?? "generated";
 const USER = process.env.GITHUB_USER;
 const TOKEN = process.env.GITHUB_TOKEN;
 
-// tokyonight palette on a transparent background, so the cards blend into
-// the profile page; the faint border keeps their outline in light and dark mode.
-const THEME = {
-  bg: "none",
-  title: "#70a5fd",
-  text: "#38bdae",
-  icon: "#bf91f3",
-  border: "#8b949e",
-  borderOpacity: 0.4,
+// One palette per GitHub theme; the README picks the matching file with <picture>.
+// Backgrounds stay transparent so the cards blend into the page.
+const THEMES = {
+  dark: { title: "#70a5fd", label: "#9da7b3", value: "#e6edf3", outline: "#8b949e", other: "#6e7681" },
+  light: { title: "#0969da", label: "#59636e", value: "#1f2328", outline: "#8b949e", other: "#8c959f" },
 };
 
 const QUERY = `
@@ -104,79 +100,89 @@ const fmt = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` 
 // Both cards share one size so they line up side by side in the README.
 const CARD_W = 400;
 const CARD_H = 195;
+const PAD = 25;
 
-function card(title, body) {
-  const width = CARD_W;
-  const height = CARD_H;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
+function card(theme, title, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_W}" height="${CARD_H}" viewBox="0 0 ${CARD_W} ${CARD_H}" role="img" aria-label="${esc(title)}">
   <style>
-    .title { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${THEME.title}; }
-    .label { font: 600 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${THEME.text}; }
-    .value { font: 700 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${THEME.text}; }
-    .lang  { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${THEME.text}; }
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .title { font-size: 18px; font-weight: 600; fill: ${theme.title}; }
+    .label { font-size: 14px; fill: ${theme.label}; }
+    .value { font-size: 14px; font-weight: 600; fill: ${theme.value}; }
+    .lang { font-size: 12px; fill: ${theme.label}; }
+    .pct { font-size: 12px; font-weight: 600; fill: ${theme.value}; }
+    .end { text-anchor: end; }
   </style>
-  <rect x="0.5" y="0.5" rx="4.5" width="${width - 1}" height="${height - 1}" fill="${THEME.bg}" stroke="${THEME.border}" stroke-opacity="${THEME.borderOpacity}"/>
-  <text x="25" y="35" class="title">${esc(title)}</text>
+  <rect x="0.5" y="0.5" rx="6" width="${CARD_W - 1}" height="${CARD_H - 1}" fill="none" stroke="${theme.outline}" stroke-opacity="0.4"/>
+  <text x="${PAD}" y="36" class="title">${esc(title)}</text>
 ${body}
 </svg>
 `;
 }
 
-function statsCard(d) {
+function statsCard(d, theme) {
   const rows = [
-    ["Total Stars Earned", d.stars],
-    ["Total Commits (last year)", d.commits],
-    ["Total PRs", d.prs],
-    ["Total Issues", d.issues],
+    ["Stars earned", d.stars],
+    ["Commits (last year)", d.commits],
+    ["Pull requests", d.prs],
+    ["Issues", d.issues],
     ["Contributed to (last year)", d.contributedTo],
   ];
   const body = rows
     .map(([label, value], i) => {
       const y = 70 + i * 25;
-      return `  <circle cx="31" cy="${y - 5}" r="5" fill="${THEME.icon}"/>
-  <text x="45" y="${y}" class="label">${esc(label)}:</text>
-  <text x="300" y="${y}" class="value">${fmt(value)}</text>`;
+      return `  <text x="${PAD}" y="${y}" class="label">${esc(label)}</text>
+  <text x="${CARD_W - PAD}" y="${y}" class="value end">${fmt(value)}</text>`;
     })
     .join("\n");
-  return card(`${d.name}'s GitHub Stats`, body);
+  return card(theme, `${d.name}'s GitHub Stats`, body);
 }
 
-function langsCard(d, limit = 8) {
-  const top = d.languages.slice(0, limit);
-  const total = top.reduce((s, l) => s + l.score, 0);
-  const barWidth = CARD_W - 50;
+// Top languages plus "Other", so percentages match LANGUAGES.md.
+function langsCard(d, theme, slots = 8) {
+  const total = d.languages.reduce((s, l) => s + l.score, 0);
   if (total === 0) {
-    return card("Most Used Languages", `  <text x="25" y="65" class="lang">No language data yet</text>`);
+    return card(theme, "Most Used Languages", `  <text x="${PAD}" y="70" class="lang">No language data yet</text>`);
+  }
+  let shown = d.languages;
+  if (shown.length > slots) {
+    const rest = shown.slice(slots - 1);
+    shown = [
+      ...shown.slice(0, slots - 1),
+      { name: "Other", color: theme.other, score: rest.reduce((s, l) => s + l.score, 0) },
+    ];
   }
 
-  let x = 25;
-  const bar = top
+  const barWidth = CARD_W - PAD * 2;
+  let x = PAD;
+  const bar = shown
     .map((l) => {
       const w = (l.score / total) * barWidth;
-      const seg = `    <rect x="${x.toFixed(2)}" y="50" width="${w.toFixed(2)}" height="8" fill="${esc(l.color)}"/>`;
+      const seg = `    <rect x="${x.toFixed(2)}" y="54" width="${w.toFixed(2)}" height="8" fill="${esc(l.color)}"/>`;
       x += w;
       return seg;
     })
     .join("\n");
 
-  const legend = top
+  const colWidth = 160;
+  const legend = shown
     .map((l, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const lx = 25 + col * 175;
-      const ly = 88 + row * 26;
+      const lx = i % 2 === 0 ? PAD : CARD_W - PAD - colWidth;
+      const ly = 92 + Math.floor(i / 2) * 26;
       const pct = ((l.score / total) * 100).toFixed(1);
-      return `  <circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${esc(l.color)}"/>
-  <text x="${lx + 15}" y="${ly}" class="lang">${esc(l.name)} ${pct}%</text>`;
+      return `  <circle cx="${lx + 5}" cy="${ly - 4}" r="4.5" fill="${esc(l.color)}" stroke="${theme.outline}"/>
+  <text x="${lx + 17}" y="${ly}" class="lang">${esc(l.name)}</text>
+  <text x="${lx + colWidth}" y="${ly}" class="pct end">${pct}%</text>`;
     })
     .join("\n");
 
-  const body = `  <mask id="bar-mask"><rect x="25" y="50" width="${barWidth}" height="8" rx="5" fill="#fff"/></mask>
-  <g mask="url(#bar-mask)">
+  const body = `  <clipPath id="bar"><rect x="${PAD}" y="54" width="${barWidth}" height="8" rx="4"/></clipPath>
+  <g clip-path="url(#bar)">
 ${bar}
   </g>
+  <rect x="${PAD}" y="54" width="${barWidth}" height="8" rx="4" fill="none" stroke="${theme.outline}" stroke-opacity="0.6"/>
 ${legend}`;
-  return card("Most Used Languages", body);
+  return card(theme, "Most Used Languages", body);
 }
 
 const fmtBytes = (n) => {
@@ -233,10 +239,12 @@ async function main() {
   }
   data.languages = weighLanguages(data.languages);
   await mkdir(OUT_DIR, { recursive: true });
-  await writeFile(join(OUT_DIR, "stats.svg"), statsCard(data));
-  await writeFile(join(OUT_DIR, "top-langs.svg"), langsCard(data));
+  for (const [mode, theme] of Object.entries(THEMES)) {
+    await writeFile(join(OUT_DIR, `stats-${mode}.svg`), statsCard(data, theme));
+    await writeFile(join(OUT_DIR, `top-langs-${mode}.svg`), langsCard(data, theme));
+  }
   await writeFile(join(OUT_DIR, "LANGUAGES.md"), languagesMarkdown(data));
-  console.log(`Wrote stats.svg, top-langs.svg and LANGUAGES.md to ${OUT_DIR}`);
+  console.log(`Wrote the cards and LANGUAGES.md to ${OUT_DIR}`);
 }
 
 main().catch((err) => {

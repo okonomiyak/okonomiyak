@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="195" viewBox="0 0 400 195" role="img" aria-label="Most Used Languages">
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .title { font-size: 18px; font-weight: 600; fill: #70a5fd; }
+    .label { font-size: 14px; fill: #9da7b3; }
+    .value { font-size: 14px; font-weight: 600; fill: #e6edf3; }
+    .lang { font-size: 12px; fill: #9da7b3; }
+    .pct { font-size: 12px; font-weight: 600; fill: #e6edf3; }
+    .end { text-anchor: end; }
+  </style>
+  <rect x="0.5" y="0.5" rx="6" width="399" height="194" fill="none" stroke="#8b949e" stroke-opacity="0.4"/>
+  <text x="25" y="36" class="title">Most Used Languages</text>
+  <clipPath id="bar"><rect x="25" y="54" width="350" height="8" rx="4"/></clipPath>
+  <g clip-path="url(#bar)">
+    <rect x="25.00" y="54" width="115.42" height="8" fill="#dea584"/>
+    <rect x="140.42" y="54" width="103.32" height="8" fill="#b07219"/>
+    <rect x="243.74" y="54" width="44.58" height="8" fill="#f1e05a"/>
+    <rect x="288.33" y="54" width="10.53" height="8" fill="#3572A5"/>
+    <rect x="298.86" y="54" width="10.14" height="8" fill="#89e051"/>
+    <rect x="308.99" y="54" width="9.70" height="8" fill="#7355dd"/>
+    <rect x="318.70" y="54" width="7.92" height="8" fill="#f34b7d"/>
+    <rect x="326.62" y="54" width="48.38" height="8" fill="#6e7681"/>
+  </g>
+  <rect x="25" y="54" width="350" height="8" rx="4" fill="none" stroke="#8b949e" stroke-opacity="0.6"/>
+  <circle cx="30" cy="88" r="4.5" fill="#dea584" stroke="#8b949e"/>
+  <text x="42" y="92" class="lang">Rust</text>
+  <text x="185" y="92" class="pct end">33.0%</text>
+  <circle cx="220" cy="88" r="4.5" fill="#b07219" stroke="#8b949e"/>
+  <text x="232" y="92" class="lang">Java</text>
+  <text x="375" y="92" class="pct end">29.5%</text>
+  <circle cx="30" cy="114" r="4.5" fill="#f1e05a" stroke="#8b949e"/>
+  <text x="42" y="118" class="lang">JavaScript</text>
+  <text x="185" y="118" class="pct end">12.7%</text>
+  <circle cx="220" cy="114" r="4.5" fill="#3572A5" stroke="#8b949e"/>
+  <text x="232" y="118" class="lang">Python</text>
+  <text x="375" y="118" class="pct end">3.0%</text>
+  <circle cx="30" cy="140" r="4.5" fill="#89e051" stroke="#8b949e"/>
+  <text x="42" y="144" class="lang">Shell</text>
+  <text x="185" y="144" class="pct end">2.9%</text>
+  <circle cx="220" cy="140" r="4.5" fill="#7355dd" stroke="#8b949e"/>
+  <text x="232" y="144" class="lang">C#</text>
+  <text x="375" y="144" class="pct end">2.8%</text>
+  <circle cx="30" cy="166" r="4.5" fill="#f34b7d" stroke="#8b949e"/>
+  <text x="42" y="170" class="lang">C++</text>
+  <text x="185" y="170" class="pct end">2.3%</text>
+  <circle cx="220" cy="166" r="4.5" fill="#6e7681" stroke="#8b949e"/>
+  <text x="232" y="170" class="lang">Other</text>
+  <text x="375" y="170" class="pct end">13.8%</text>
+</svg>
