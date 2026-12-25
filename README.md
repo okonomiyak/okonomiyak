@@ -10,6 +10,11 @@
   <img src="https://skillicons.dev/icons?i=rust,python,cpp,java&perline=10" alt="Rust, Python, C++, Java" />
 </p>
 
+### 自己紹介
+
+- 🔭 Minecraft（Forge）のModと、Rust製のTUIツールを作っています
+- 💻 よく使う言語：Rust / Java
+
 ### 最近さわっているもの
 
 <!-- recent-repos:start -->
