@@ -27,13 +27,13 @@ jobs:
         with:
           node-version: 20
 
-      - name: Generate SVG cards
+      - name: Generate profile content
         env:
           # STATS_TOKEN (a personal access token) includes private repos and
           # contributions; without it, only public data is counted.
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
-        run: node scripts/generate-stats.mjs generated
+        run: node scripts/generate-stats.mjs generated README.md
 
       - name: Commit changes
         env:
@@ -45,7 +45,7 @@ jobs:
           # main may move while this runs (a merge or another run), so on a
           # rejected push, move onto the latest main, regenerate and retry.
           for attempt in 1 2 3; do
-            git add generated
+            git add generated README.md
             if git diff --cached --quiet; then
               echo "No changes"
               exit 0
@@ -57,6 +57,6 @@ jobs:
             echo "Push rejected (attempt $attempt); retrying on latest ${{ github.ref_name }}"
             git fetch origin ${{ github.ref_name }}
             git reset --hard origin/${{ github.ref_name }}
-            node scripts/generate-stats.mjs generated
+            node scripts/generate-stats.mjs generated README.md
           done
           exit 1
