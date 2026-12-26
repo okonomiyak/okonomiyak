@@ -12,14 +12,14 @@
   <text x="25" y="36" class="title">Most Used Languages</text>
   <clipPath id="bar"><rect x="25" y="54" width="350" height="8" rx="4"/></clipPath>
   <g clip-path="url(#bar)">
-    <rect x="25.00" y="54" width="115.07" height="8" fill="#dea584"/>
-    <rect x="140.07" y="54" width="103.03" height="8" fill="#b07219"/>
-    <rect x="243.10" y="54" width="44.69" height="8" fill="#f1e05a"/>
-    <rect x="287.78" y="54" width="10.89" height="8" fill="#3572A5"/>
-    <rect x="298.68" y="54" width="10.16" height="8" fill="#89e051"/>
-    <rect x="308.84" y="54" width="9.72" height="8" fill="#7355dd"/>
-    <rect x="318.56" y="54" width="7.94" height="8" fill="#f34b7d"/>
-    <rect x="326.50" y="54" width="48.50" height="8" fill="#6e7681"/>
+    <rect x="25.00" y="54" width="115.01" height="8" fill="#dea584"/>
+    <rect x="140.01" y="54" width="102.98" height="8" fill="#b07219"/>
+    <rect x="242.99" y="54" width="44.83" height="8" fill="#f1e05a"/>
+    <rect x="287.83" y="54" width="10.89" height="8" fill="#3572A5"/>
+    <rect x="298.71" y="54" width="10.15" height="8" fill="#89e051"/>
+    <rect x="308.87" y="54" width="9.72" height="8" fill="#7355dd"/>
+    <rect x="318.59" y="54" width="7.94" height="8" fill="#f34b7d"/>
+    <rect x="326.52" y="54" width="48.48" height="8" fill="#6e7681"/>
   </g>
   <rect x="25" y="54" width="350" height="8" rx="4" fill="none" stroke="#8b949e" stroke-opacity="0.6"/>
   <circle cx="30" cy="88" r="4.5" fill="#dea584" stroke="#8b949e"/>
