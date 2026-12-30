@@ -13,7 +13,7 @@
   <text x="25" y="70" class="label">Stars earned</text>
   <text x="375" y="70" class="value end">3</text>
   <text x="25" y="95" class="label">Commits (last year)</text>
-  <text x="375" y="95" class="value end">715</text>
+  <text x="375" y="95" class="value end">718</text>
   <text x="25" y="120" class="label">Pull requests</text>
   <text x="375" y="120" class="value end">59</text>
   <text x="25" y="145" class="label">Issues</text>
