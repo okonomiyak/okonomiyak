@@ -20,10 +20,10 @@
 <!-- recent-repos:start -->
 | リポジトリ | 説明 | 言語 |
 |---|---|---|
-| [classloadout](https://github.com/okonomiyak/classloadout) | Standalone Forge 1.20.1 mod: define equipment loadout classes via a GUI editor, auto-equipped on respawn | Java |
-| [mcmods-tui](https://github.com/okonomiyak/mcmods-tui) |  | Rust |
-| [SBW-Extra-Armory](https://github.com/okonomiyak/SBW-Extra-Armory) | SuperbWarfare addon adding extra weapons: cluster/smoke/spring grenades, a grenade-launching carbine, a throwing knife, and a wire-guided SRAW missile launcher. | Java |
 | [squadtp-conquest](https://github.com/okonomiyak/squadtp-conquest) |  | Java |
+| [mcmods-tui](https://github.com/okonomiyak/mcmods-tui) |  | Rust |
+| [classloadout](https://github.com/okonomiyak/classloadout) | Standalone Forge 1.20.1 mod: define equipment loadout classes via a GUI editor, auto-equipped on respawn | Java |
+| [SBW-Extra-Armory](https://github.com/okonomiyak/SBW-Extra-Armory) | SuperbWarfare addon adding extra weapons: cluster/smoke/spring grenades, a grenade-launching carbine, a throwing knife, and a wire-guided SRAW missile launcher. | Java |
 | [spacegame](https://github.com/okonomiyak/spacegame) |  | Python |
 <!-- recent-repos:end -->
 
